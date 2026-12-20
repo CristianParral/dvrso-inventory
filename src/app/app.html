@@ -1,0 +1,17 @@
+<div class="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-amber-500 selection:text-zinc-950">
+  <app-navbar></app-navbar>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <app-stats-bar></app-stats-bar>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-24">
+        <app-product-form></app-product-form>
+      </div>
+
+      <div class="lg:col-span-8">
+        <app-product-list></app-product-list>
+      </div>
+    </div>
+  </main>
+</div>

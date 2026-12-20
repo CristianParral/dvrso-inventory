@@ -1,0 +1,140 @@
+<section class="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl">
+  <div class="flex items-center justify-between mb-5">
+    <h2 class="text-base font-bold uppercase tracking-wider text-white">Add New Gear</h2>
+    <span class="text-xs font-mono text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-md">
+      + SKU
+    </span>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="space-y-4">
+    <div>
+      <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+        Product Name *
+      </label>
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="name"
+        required
+        placeholder="e.g. DVRSO Logo Deck 8.25"
+        class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
+      />
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+          Category *
+        </label>
+        <select
+          name="category"
+          [(ngModel)]="category"
+          class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
+        >
+          <option value="Decks">Decks</option>
+          <option value="Wheels">Wheels</option>
+          <option value="Trucks">Trucks</option>
+          <option value="Bearings">Bearings</option>
+          <option value="Apparel">Apparel</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+          SKU Code
+        </label>
+        <input
+          type="text"
+          name="sku"
+          [(ngModel)]="sku"
+          placeholder="DVR-DK-001"
+          class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
+        />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+          Specs / Size
+        </label>
+        <input
+          type="text"
+          name="specs"
+          [(ngModel)]="specs"
+          placeholder="8.25 x 31.8 / 54mm 99A"
+          class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+          Manufacturer
+        </label>
+        <input
+          type="text"
+          name="manufacturer"
+          [(ngModel)]="manufacturer"
+          placeholder="PS Stix / BBS"
+          class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
+        />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3">
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+          Cost ($)
+        </label>
+        <input
+          type="number"
+          name="unitCost"
+          [(ngModel)]="unitCost"
+          min="0"
+          step="0.01"
+          placeholder="18.00"
+          class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+          Retail ($) *
+        </label>
+        <input
+          type="number"
+          name="price"
+          [(ngModel)]="price"
+          required
+          min="0"
+          step="0.01"
+          placeholder="58.00"
+          class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+          Stock *
+        </label>
+        <input
+          type="number"
+          name="stock"
+          [(ngModel)]="stock"
+          required
+          min="0"
+          placeholder="25"
+          class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
+        />
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="saving"
+      class="w-full mt-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-zinc-950 font-bold text-sm uppercase tracking-wider py-3 px-4 transition shadow-lg shadow-amber-500/20 cursor-pointer"
+    >
+      {{ saving ? 'Saving to Firestore...' : 'Save Product' }}
+    </button>
+  </form>
+</section>

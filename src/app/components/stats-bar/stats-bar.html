@@ -1,0 +1,21 @@
+@if (stats$ | async; as stats) {
+  <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-5 shadow-xl">
+      <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Active SKUs</p>
+      <p class="text-3xl font-black text-white mt-2">{{ stats.totalProducts }}</p>
+      <p class="text-xs text-zinc-500 mt-1">Catalog references in Firestore</p>
+    </div>
+
+    <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-5 shadow-xl">
+      <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Total Stock Units</p>
+      <p class="text-3xl font-black text-amber-400 mt-2">{{ stats.totalUnits | number }}</p>
+      <p class="text-xs text-zinc-500 mt-1">Physical units ready to ship</p>
+    </div>
+
+    <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-5 shadow-xl">
+      <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Retail Inventory Value</p>
+      <p class="text-3xl font-black text-emerald-400 mt-2">{{ stats.totalValue | currency:'USD':'symbol':'1.2-2' }}</p>
+      <p class="text-xs text-zinc-500 mt-1">Estimated gross stock valuation</p>
+    </div>
+  </section>
+}
