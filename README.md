@@ -4,7 +4,7 @@ Angular + Firebase (Firestore) CRUD inventory management application built for *
 
 
 ## Live Demo
-- **Netlify:** https://app.netlify.com/projects/verdant-squirrel-855440/agent-runs/new
+- **Netlify:** https://app.netlify.com/projects/lovely-chimera-67bd46/overview
 - **Repository:** https://github.com/CristianParral/dvrso-inventory
 
 
